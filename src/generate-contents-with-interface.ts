@@ -99,10 +99,19 @@ interface CustomCommand {
   parameters: Identifier[];
 }
 
+// a negative default such as `-1` is parsed as a unary expression, not a numeric literal
+const isSignedNumericLiteral = (right: AssignmentPattern["right"]) =>
+  t.isUnaryExpression(right) &&
+  (right.operator === "-" || right.operator === "+") &&
+  t.isNumericLiteral(right.argument);
+
 const inferTypeAnnotationFromDefault = (
   right: AssignmentPattern["right"],
 ): Identifier["typeAnnotation"] => {
-  if (t.isNumericLiteral(right as NumericLiteral)) {
+  if (
+    t.isNumericLiteral(right as NumericLiteral) ||
+    isSignedNumericLiteral(right)
+  ) {
     return t.tsTypeAnnotation(t.tsNumberKeyword());
   }
   if (t.isStringLiteral(right as StringLiteral)) {
