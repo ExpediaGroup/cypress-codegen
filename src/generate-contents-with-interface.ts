@@ -49,7 +49,8 @@ export const generateContentsWithInterface = async (
     .map((node) => {
       const exportNamedDeclaration = node as ExportNamedDeclaration;
       const declaration = exportNamedDeclaration.declaration as
-        FunctionDeclaration | VariableDeclaration;
+        | FunctionDeclaration
+        | VariableDeclaration;
       const isVariableDeclaration = t.isVariableDeclaration(declaration);
       const functionIdentifier = isVariableDeclaration
         ? (declaration.declarations[0]?.id as Identifier)

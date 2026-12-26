@@ -29,9 +29,7 @@ mock.module("glob", () => ({
 const actualFs = await import("fs");
 mock.module("fs", () => ({
   ...actualFs,
-  readFileSync: mock().mockReturnValue(
-    "Cypress.Commands.add('foo', () => {});",
-  ),
+  readFileSync: mock().mockReturnValue("Cypress.Commands.add('foo', () => {});"),
   writeFileSync: mock(),
 }));
 
