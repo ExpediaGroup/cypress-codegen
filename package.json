@@ -34,14 +34,12 @@
     "@types/bun": "1.4.2",
     "@types/react": "19.3.0",
     "cypress": "16.7.0",
-    "husky": "9.1.7",
-    "eslint": "10.11.0",
-    "eslint-plugin-cypress": "7.0.2",
+    "oxlint": "1.99.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "tsdown": "0.23.0",
-    "typescript": "6.0.3",
-    "typescript-eslint": "8.70.1",
+    "tsdown": "0.23.13",
+    "tsrs": "7.1.0",
+    "typescript": "7.1.2",
     "vite": "8.3.0"
   },
   "scripts": {
@@ -51,9 +49,9 @@
     "cypress:e2e": "cypress run",
     "format": "prettier --write .",
     "format-check": "prettier .",
-    "lint": "eslint .",
+    "lint": "oxlint --type-aware --fix .",
+    "lint-check": "oxlint --type-aware .",
     "prepack": "bun run build",
-    "prepare": "husky",
     "test": "bun test"
   }
 }
