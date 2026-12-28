@@ -22,7 +22,7 @@ jobs:
         run: bun install
 
       - name: Lint
-        run: bun lint
+        run: bun lint-check
 
       - name: Type Check
         run: bun tsc
@@ -83,7 +83,7 @@ jobs:
         run: bun install
 
       - name: Integration Tests
-        uses: cypress-io/github-action@v7.4.9
+        uses: cypress-io/github-action@v7.4.11
         with:
           install: false
           build: bun run build

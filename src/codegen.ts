@@ -27,7 +27,8 @@ export const codegen = async (config: Partial<Cypress.PluginConfigOptions>) => {
   });
 
   const commandsIndexPath = "cypress/commands/index.ts";
-  const prettierConfig = (await resolveConfig(resolve(commandsIndexPath))) ?? {};
+  const prettierConfig =
+    (await resolveConfig(resolve(commandsIndexPath))) ?? {};
   const exportFileContents = await generateContentWithExports(
     filePaths,
     prettierConfig,

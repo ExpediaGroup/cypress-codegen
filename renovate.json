@@ -6,7 +6,6 @@
   "semanticCommits": "disabled",
   "packageRules": [
     {
-      "matchDepTypes": ["dependencies", "devDependencies"],
       "matchUpdateTypes": ["patch", "minor"],
       "groupName": "dependencies"
     },
@@ -14,6 +13,10 @@
       "matchManagers": ["custom.regex"],
       "matchPackageNames": ["bun"],
       "groupName": "dependencies"
+    },
+    {
+      "matchPackageNames": ["*"],
+      "rangeStrategy": "auto"
     }
   ],
   "customManagers": [
